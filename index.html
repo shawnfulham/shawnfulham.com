@@ -109,6 +109,7 @@ nav ul a:hover{color:var(--ink)}
 .story h3{margin:8px 0 10px;color:var(--lime)}
 .story p{color:var(--soft);font-size:16px;margin:0}
 .career .tl li{padding:18px 0}
+.career .tl p{margin-top:6px;font-size:16px}
 .types{background:var(--bg2)}
 .scroll{overflow-x:auto}
 .how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
@@ -161,6 +162,65 @@ canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var
   .qs{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.agency,.fade{opacity:1}.grow{transform:none}}
+
+/* Readability and design refinements */
+:root{--mute:#9aa897;--soft:#c3cdbf}
+body{font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.015em;margin-bottom:14px}
+h3{letter-spacing:-.005em}
+section{padding:clamp(56px,8vw,104px) 0}
+section > .wrap > h2 + .lead{margin-bottom:0}
+.lead{line-height:1.6;max-width:58ch}
+.band{background:var(--bg)}
+.alt{background:var(--bg2)}
+.hero h1{line-height:1.02;max-width:13ch}
+.hero .lead{max-width:52ch}
+.stats .grid{gap:0}
+.stat{padding:4px 22px;border-left:1px solid rgba(11,26,19,.2)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat span{line-height:1.4}
+.cards,.stories{gap:16px;margin-top:36px}
+.card,.story{border-radius:20px;transition:transform .2s ease,border-color .2s ease}
+.card:hover,.story:hover{transform:translateY(-2px);border-color:#35603f}
+.card{padding:24px;line-height:1.6}
+.card b{font-size:21px;line-height:1.25;margin-bottom:8px}
+.chip{display:inline-block;font:600 13px/1 var(--sans);color:var(--lime);background:rgba(200,241,105,.1);border:1px solid rgba(200,241,105,.25);border-radius:999px;padding:7px 12px;margin-bottom:14px}
+.story{padding:28px;display:flex;flex-direction:column}
+.story .tag{font:600 13px var(--sans);color:var(--mint);order:-2}
+.kpi{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 4px;order:-1}
+.kpi b{font:700 clamp(34px,4vw,44px)/1 var(--serif);color:var(--lime);letter-spacing:-.02em}
+.kpi span{font-size:15px;color:var(--soft)}
+.story h3{color:var(--ink);font-size:23px;margin:12px 0 10px}
+.story p:not(.kpi){font-size:16.5px;line-height:1.65;max-width:60ch}
+.principles{gap:0;border-top:1px solid var(--line)}
+.pr{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0 20px 20px;position:relative}
+.pr::before{content:"";position:absolute;left:0;top:26px;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.pr h3{font-size:20px}
+.how .lead{font-size:clamp(17px,1.8vw,19px)}
+.tl{border-top:0;position:relative;margin-left:6px}
+.tl::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li,.career .tl li{border-bottom:0;padding:18px 0 18px 30px;position:relative;grid-template-columns:minmax(0,150px) minmax(0,1fr)}
+.tl li::before{content:"";position:absolute;left:-5px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--mint)}
+.tl li.now::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 5px rgba(200,241,105,.15)}
+.tl h3{font-size:21px}
+.career .tl p{color:var(--soft);font-size:16px;margin-top:8px;max-width:64ch}
+.contact{background:radial-gradient(120% 90% at 0% 100%,rgba(200,241,105,.12),transparent 60%),var(--bg)}
+.contact .fine{margin-top:18px}
+footer{padding:32px 0 40px}
+@media (max-width:900px){
+  .stat{padding:16px 16px 16px 0;border-left:0;border-top:1px solid rgba(11,26,19,.2)}
+  .stat:nth-child(-n+2){border-top:0}
+  .stat:nth-child(2n){padding-left:16px;border-left:1px solid rgba(11,26,19,.2)}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  section{padding:52px 0}
+  .hero h1{font-size:clamp(40px,11vw,52px)}
+  .card,.story{padding:22px}
+  .tl li,.career .tl li{grid-template-columns:minmax(0,1fr);gap:4px;padding-left:26px}
+  .btn{flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.card:hover,.story:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -182,7 +242,7 @@ canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var
     <div>
       <p class="kicker">Shawn Fulham · Lead Partner Success Manager at Shopify · Toronto</p>
       <h1><em>20×</em> partner-sourced revenue in one year.</h1>
-      <p class="lead">I build partner channels that bring in their own business. At Shopify in 2026, the deals my partners brought us grew 20×, from about $250K in 2025 to more than $5M, and the revenue they helped win grew more than six times. Before that I ran alliances with Microsoft, Salesforce, Workday and SAP at PwC.</p>
+      <p class="lead">I build partner channels that bring in their own business. At Shopify in 2026, the deals my partners brought us grew 20×, from about $250K in 2025 to more than $5M, and the revenue they helped win grew more than six times. Before Shopify, I built PwC Canada's Mid-Market alliance program with Microsoft, Salesforce, Workday and SAP from a blank page, growing sales 15% and pipeline 24%, and other segments adopted the model.</p>
       <div class="btns">
         <a class="btn main" href="mailto:shawnfulham@gmail.com?subject=Hi%20Shawn%2C%20here%27s%20what%20I%27m%20working%20on">Tell me what you're working on</a>
         <a class="btn" href="https://www.linkedin.com/in/shawnfulham">LinkedIn</a>
@@ -213,10 +273,10 @@ canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var
     <h2>The partners I've built with.</h2>
     <p class="lead">Different partners need different motions. I've run most of them.</p>
     <div class="cards">
-      <div class="card"><b>Cloud and software platforms</b>At PwC I built the alliance program with Microsoft, Salesforce, Workday and SAP: joint go-to-market playbooks, shared targets, and the co-sell motion with ERP partners and cloud providers for the private segment. At PwC Ventures I also ran the Xero and Sage partnerships, which lifted new users by 40%.</div>
-      <div class="card"><b>Consulting and delivery firms</b>I learned partnerships inside a global systems integrator. I know how practices pick their stack, and how a product gets written into work that's already sold.</div>
-      <div class="card"><b>Agencies</b>At Shopify I lead agency partnerships across the US and Canada, matching each partner with opportunities that fit what they do best.</div>
-      <div class="card"><b>Public sector</b>At Carrot Rewards I built partnerships with federal and provincial governments.</div>
+      <div class="card"><span class="chip">+15% sales · +24% pipeline</span><b>Cloud and software platforms</b>At PwC in 2024, I built the Mid-Market alliance program with Microsoft, Salesforce, Workday and SAP, including the co-sell motion with ERP partners and cloud providers. Sales grew 15% and pipeline 24%. At PwC Ventures, my Xero and Sage partnerships lifted new users 40%.</div>
+      <div class="card"><span class="chip">Team of 0 → 4</span><b>Consulting and delivery firms</b>Five years inside PwC Canada, a global systems integrator, where I grew the alliance team from zero to four and ran RFP pursuits end to end. I know how practices pick their stack, and how a product gets written into work that's already sold.</div>
+      <div class="card"><span class="chip">20× partner-sourced</span><b>Agencies</b>At Shopify in 2026, my agency partners grew the revenue they sourced 20×, from about $250K to more than $5M, and the revenue they helped win more than 6×.</div>
+      <div class="card"><span class="chip">$100K to $200K contracts</span><b>Public sector</b>At Carrot Rewards from 2016 to 2019, I built enterprise partnerships with federal and provincial governments on contracts of $100K to $200K a year.</div>
     </div>
   </div>
 </section>
@@ -225,10 +285,10 @@ canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var
   <div class="wrap">
     <h2>A few stories behind the numbers.</h2>
     <div class="stories">
-      <article class="story"><span class="tag">Shopify · 2026</span><h3>20× the partner-sourced revenue from the same partners</h3><p>Same agencies, sharper focus. I matched each partner with opportunities that fit what they do best, planned accounts and co-sold with our sales reps, and put marketing funds behind co-marketing campaigns and events. I also led the alliance with our SMB sales org, working with the sales director, sales coaches and account executives. Partner-assisted revenue more than doubled in Q2, and the business partners sourced themselves grew 20×, from about $250K to more than $5M.</p></article>
-      <article class="story"><span class="tag">Shopify · in person</span><h3>Deals signed in the room</h3><p>I launched joint in-person sales events with our sales team to create co-sell opportunities with partners. They convert incredibly well, with contracts signed on the spot.</p></article>
-      <article class="story"><span class="tag">PwC Canada · 2024</span><h3>An alliance program built from a blank page</h3><p>PwC's privately-owned segment had no partner strategy. I aligned sales, marketing and regional leaders first, then built the playbooks with Microsoft, Salesforce, Workday and SAP. Sales grew 15% and pipeline 24%, and other segments adopted the model.</p></article>
-      <article class="story"><span class="tag">Startups · 2016 to 2020</span><h3>Growth with no budget</h3><p>At BlueDot I grew a public health pipeline past $5M in qualified leads in three months with no marketing budget. At Carrot Rewards I built partnerships with federal and provincial governments.</p></article>
+      <article class="story"><span class="tag">Shopify · 2026</span><p class="kpi"><b>20×</b><span>partner-sourced revenue</span></p><h3>20× the partner-sourced revenue from the same partners</h3><p>Same agencies, sharper focus. I matched each partner with opportunities that fit what they do best, planned accounts and co-sold with our sales reps, and put marketing funds behind co-marketing campaigns and events. I also led the alliance with our SMB sales org, working with the sales director, sales coaches and account executives. Partner-assisted revenue more than doubled in Q2, and the business partners sourced themselves grew 20×, from about $250K to more than $5M.</p></article>
+      <article class="story"><span class="tag">Shopify · in person</span><p class="kpi"><b>Revenue + conversion</b><span>from in-person co-sell events</span></p><h3>Events that drive revenue and conversion</h3><p>I launched joint in-person sales events with our sales team to create co-sell opportunities with partners. They drive revenue and convert incredibly well, with some contracts signed in the room.</p></article>
+      <article class="story"><span class="tag">PwC Canada · 2024</span><p class="kpi"><b>+15%</b><span>sales, with pipeline up 24%</span></p><h3>An alliance program built from a blank page</h3><p>PwC's privately-owned segment had no partner strategy. I aligned sales, marketing and regional leaders first, then built the playbooks with Microsoft, Salesforce, Workday and SAP. Sales grew 15% and pipeline 24%, and other segments adopted the model.</p></article>
+      <article class="story"><span class="tag">Startups · 2016 to 2020</span><p class="kpi"><b>$5M+</b><span>pipeline in three months</span></p><h3>Growth with no budget</h3><p>At BlueDot I grew a public health pipeline to more than $5M in qualified leads in my first three months, with no marketing budget, and closed the first two software clients ahead of plan. At Carrot Rewards I grew sales 300% in a year and hit 120% of my quarterly quota.</p></article>
     </div>
   </div>
 </section>
@@ -250,7 +310,7 @@ canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var
   </div>
 </section>
 
-<section class="open" id="open">
+<section class="open band" id="open">
   <div class="wrap">
     <h2>What I'm open to.</h2>
     <p class="lead">I love talking partnerships with people who are building something. If one of these sounds like you, say hello.</p>
@@ -266,21 +326,22 @@ canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var
   </div>
 </section>
 
-<section id="career" class="career">
+<section id="career" class="career alt">
   <div class="wrap">
     <h2>Where I've been.</h2>
     <ol class="tl">
-      <li class="now"><span class="yr">Nov 2024 to now</span><div><h3>Lead Partner Success Manager<small>Shopify · Toronto · SMB segment alliance lead</small></h3></div></li>
-      <li><span class="yr">2024</span><div><h3>Manager, Strategic Alliances &amp; Accounts<small>PwC Canada · Toronto</small></h3></div></li>
-      <li><span class="yr">2021 to 2024</span><div><h3>Commercialization, Products &amp; Technology<small>PwC Canada · Led a team of seven</small></h3></div></li>
-      <li><span class="yr">2020 to 2021</span><div><h3>Founding account executive<small>PwC Ventures</small></h3></div></li>
-      <li><span class="yr">2019 to 2020</span><div><h3>BlueDot<small>B2B SaaS sales</small></h3></div></li>
-      <li><span class="yr">2016 to 2019</span><div><h3>Carrot Rewards<small>Sales &amp; partnerships</small></h3></div></li>
+      <li class="now"><span class="yr">Nov 2024 to now</span><div><h3>Lead Partner Success Manager<small>Shopify · Toronto · SMB segment alliance lead</small></h3><p>Grew partner-sourced revenue 20× and partner-assisted revenue 6× in 2026.</p></div></li>
+      <li><span class="yr">2024</span><div><h3>Manager, Strategic Alliances &amp; Accounts<small>PwC Canada · Toronto</small></h3><p>Built the Mid-Market alliance program: sales up 15%, pipeline up 24%, and a $10M account portfolio grown 12% in a year.</p></div></li>
+      <li><span class="yr">2021 to 2024</span><div><h3>Commercialization, Products &amp; Technology<small>PwC Canada</small></h3><p>Led a team of seven and the national rollout of the Managed Services practice, beating its revenue targets.</p></div></li>
+      <li><span class="yr">2020 to 2021</span><div><h3>Founding account executive<small>PwC Ventures</small></h3><p>Ran the Xero and Sage partnerships, lifting new users 40%.</p></div></li>
+      <li><span class="yr">2019 to 2020</span><div><h3>Founding account executive<small>BlueDot</small></h3><p>Built a $5M+ qualified pipeline in three months and closed the first two software clients ahead of plan.</p></div></li>
+      <li><span class="yr">2016 to 2019</span><div><h3>Sales &amp; partnerships<small>Carrot Rewards</small></h3><p>Grew sales 300% in a year and hit 120% of quarterly quota.</p></div></li>
+      <li><span class="yr">2014 to 2016</span><div><h3>Sales &amp; partnerships lead<small>AIESEC</small></h3><p>Grew fundraising 36% in a year, hit 110% of goal and signed two new top-tier sponsors.</p></div></li>
     </ol>
   </div>
 </section>
 
-<section class="life">
+<section class="life band">
   <div class="wrap">
     <h2>The Shawn behind the numbers.</h2>
     <p class="lead">Hardcore and whimsical, in roughly equal parts.</p>
