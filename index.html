@@ -146,6 +146,11 @@ canvas{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var
 .pad{display:none;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin-top:12px}
 .pad button{height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px}
 .game-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;color:var(--mute);font-size:14px}
+.game-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.game-foot{flex-wrap:wrap}
+#talk{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--mint);color:var(--mint);font:600 15px var(--sans);text-decoration:none}
+#talk[hidden],#again[hidden]{display:none}
+#again{background:var(--lime);color:var(--bg);border-color:var(--lime)}
 .game-foot button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
 @media (hover:none){.pad{display:grid}}
 .confetti{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:50;animation:pop 1s ease-out forwards}
@@ -398,7 +403,7 @@ footer{padding:32px 0 40px}
     <span></span><button data-d="0,-1" aria-label="Up">↑</button><span></span>
     <button data-d="-1,0" aria-label="Left">←</button><button data-d="0,1" aria-label="Down">↓</button><button data-d="1,0" aria-label="Right">→</button>
   </div>
-  <div class="game-foot"><span id="msg">Arrow keys or swipe. Grow your portfolio.</span><button id="closeGame" type="button">Close</button></div>
+  <div class="game-foot"><span id="msg">Arrow keys or swipe. Grow your portfolio.</span><span class="game-btns"><button id="again" type="button" hidden>Play again</button><a id="talk" href="mailto:shawnfulham@gmail.com?subject=Hi%20Shawn%2C%20here%27s%20what%20I%27m%20working%20on" hidden>Tell me what you're working on</a><button id="closeGame" type="button">Close</button></span></div>
 </dialog>
 
 <script>
@@ -426,7 +431,8 @@ footer{padding:32px 0 40px}
   // Partner Snake
   const dlg = document.getElementById('game'), cv = document.getElementById('board'), ctx = cv.getContext('2d');
   const N = 20, S = cv.width / N, scoreEl = document.getElementById('score'), msg = document.getElementById('msg');
-  let snake, dir, next, food, score, loop;
+  const again = document.getElementById('again'), talk = document.getElementById('talk');
+  let snake, dir, next, food, score, loop, over = false;
   function place() {
     do { food = {x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N)}; }
     while (snake.some(p => p.x === food.x && p.y === food.y));
@@ -434,6 +440,7 @@ footer{padding:32px 0 40px}
   function start() {
     snake = [{x: 8, y: 10}, {x: 7, y: 10}, {x: 6, y: 10}]; dir = {x: 1, y: 0}; next = dir; score = 0;
     scoreEl.textContent = 0; msg.textContent = 'Arrow keys or swipe. Grow your portfolio.';
+    over = false; again.hidden = true; talk.hidden = true;
     place(); clearInterval(loop); loop = setInterval(tick, 110); draw();
   }
   function tick() {
@@ -441,7 +448,8 @@ footer{padding:32px 0 40px}
     const h = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
     if (h.x < 0 || h.y < 0 || h.x >= N || h.y >= N || snake.some(p => p.x === h.x && p.y === h.y)) {
       clearInterval(loop);
-      msg.textContent = score >= 20 ? '20 partners signed. You\'d fit right in.' : 'Deal lost. Follow up and try again?';
+      msg.textContent = 'You signed ' + score + (score === 1 ? ' partner' : ' partners') + '. My portfolio grew partner-sourced revenue 20×. Want to talk?';
+      over = true; again.hidden = false; talk.hidden = false; again.focus();
       return;
     }
     snake.unshift(h);
@@ -460,13 +468,15 @@ footer{padding:32px 0 40px}
   }
   function turn(x, y) { if (x !== -dir.x || y !== -dir.y) next = {x, y}; }
   function openGame() { if (!dlg.open) { dlg.showModal(); start(); } }
+  again.addEventListener('click', start);
   document.getElementById('closeGame').addEventListener('click', () => { clearInterval(loop); dlg.close(); });
   dlg.addEventListener('close', () => clearInterval(loop));
   document.querySelectorAll('.pad button').forEach(b => b.addEventListener('click', () => { const [x, y] = b.dataset.d.split(',').map(Number); turn(x, y); }));
   const keys = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]};
   let typed = '';
   addEventListener('keydown', e => {
-    if (dlg.open && keys[e.key]) { e.preventDefault(); turn(...keys[e.key]); return; }
+    if (dlg.open && over && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); start(); return; }
+    if (dlg.open && keys[e.key]) { e.preventDefault(); if (!over) turn(...keys[e.key]); return; }
     if (e.key.length === 1) { typed = (typed + e.key.toLowerCase()).slice(-5); if (typed === 'snake') openGame(); }
   });
   let sx, sy;
