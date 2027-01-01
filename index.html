@@ -221,6 +221,18 @@ footer{padding:32px 0 40px}
   .btn{flex:1 1 auto;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.card:hover,.story:hover{transform:none}}
+
+.chart.big{padding:clamp(24px,4vw,44px);background:radial-gradient(120% 100% at 100% 0%,rgba(200,241,105,.12),transparent 60%),var(--bg2)}
+.bignums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.bignums div{border-top:2px solid var(--lime);padding-top:16px}
+.bignums div+div{border-color:var(--mint)}
+.bignums b{display:block;font:700 clamp(64px,10vw,120px)/.95 var(--serif);letter-spacing:-.03em;color:var(--lime)}
+.bignums div+div b{color:var(--mint)}
+.bignums span{display:block;margin-top:10px;font-size:clamp(15px,1.6vw,18px);color:var(--ink);font-weight:500}
+.bigline{margin:28px 0 0;font:500 clamp(18px,2vw,22px) var(--serif);color:var(--soft)}
+.chart.big .fine{margin-top:8px}
+.stats .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.stats .grid.three{grid-template-columns:minmax(0,1fr)}.stats .grid.three .stat{border-left:0;padding:14px 0;border-top:1px solid rgba(11,26,19,.2)}.stats .grid.three .stat:first-child{border-top:0}}
 </style>
 </head>
 <body>
@@ -248,21 +260,23 @@ footer{padding:32px 0 40px}
         <a class="btn" href="https://www.linkedin.com/in/shawnfulham">LinkedIn</a>
       </div>
     </div>
-    <figure class="chart" style="margin:0">
-      <h3>What my portfolio delivered, 2025 vs 2026</h3>
-      <svg id="build" viewBox="0 0 560 390" role="img" aria-label="Bar chart comparing 2025 and 2026 for the same agency partners. Partner-sourced revenue grew 20×, from about $250K to more than $5M. Partner-assisted revenue grew more than six times."></svg>
-            <figcaption class="fine">Closed-won revenue, 2026 to Dec 21 compared with all of 2025. Drawn to scale, without exact figures.</figcaption>
-    </figure>
+    <div class="chart big" aria-label="2026 compared with 2025, same agency partners">
+      <div class="bignums">
+        <div><b>20×</b><span>partner-sourced revenue</span></div>
+        <div><b>6×+</b><span>partner-assisted revenue</span></div>
+      </div>
+      <p class="bigline">2026 vs 2025, same agency partners.</p>
+      <p class="fine">2026 figures run to December 21.</p>
+    </div>
   </div>
 </section>
 
 <section class="stats" aria-label="2026 highlights">
   <div class="wrap">
-    <div class="grid">
-      <div class="stat"><b>20×</b><span>growth in partner-sourced revenue, 2025 to 2026</span></div>
-      <div class="stat"><b>$5M+</b><span>in partner-sourced revenue, up from about $250K</span></div>
-      <div class="stat"><b>6×</b><span>growth in partner-assisted revenue, 2025 to 2026</span></div>
+    <div class="grid three">
+      <div class="stat"><b>$5M+</b><span>in partner-sourced revenue in 2026, up from about $250K</span></div>
       <div class="stat"><b>2×</b><span>partner-assisted revenue more than doubled in a single quarter</span></div>
+      <div class="stat"><b>2 in a row</b><span>quarters of strong growth in partner-sourced revenue</span></div>
     </div>
     <p class="fine">Partner-assisted means an agency partner helped win the deal. Partner-sourced (or partner-originated) means the partner brought us the opportunity in the first place. 2026 to December 21, and earned together with my partners and Shopify's sales teams.</p>
   </div>
@@ -388,28 +402,6 @@ footer{padding:32px 0 40px}
 <script>
 {
   document.getElementById('year-now').textContent = new Date().getFullYear();
-
-  // 2025 vs 2026, drawn as a rough index (no exact figures)
-  const svg = document.getElementById('build'), NS = 'http://www.w3.org/2000/svg';
-  const el = (n, a, txt) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; return e; };
-  const B = 330, T = 70, H = B - T;
-  svg.append(el('text', {x: 12, y: 24, class: 'valsm'}, 'Same agency partners, both years'));
-  svg.append(el('line', {x1: 10, x2: 550, y1: B, y2: B, stroke: '#24442f'}));
-  const groups = [
-    {name: 'Partner-sourced', x: 40, color: '#c8f169', a: 2.5, b: 50, call: '20×'},
-    {name: 'Partner-assisted', x: 300, color: '#5eead4', a: 15, b: 100, call: '6×+'}
-  ];
-  groups.forEach((g, k) => {
-    const w = 90;
-    [['2025', g.a, 0.35], ['2026', g.b, 1]].forEach(([yr, v, op], n) => {
-      const h = Math.max(3, H * v / 100), x = g.x + n * (w + 24);
-      const r = el('rect', {x, y: B - h, width: w, height: h, rx: 8, fill: g.color, opacity: op, class: 'grow', style: 'animation-delay:' + (0.6 + k * 0.4 + n * 0.25) + 's'});
-      svg.append(r);
-      svg.append(el('text', {x: x + w / 2, y: B + 22, 'text-anchor': 'middle', class: 'ax'}, yr));
-      if (n) svg.append(el('text', {x: x + w / 2, y: B - h - 12, 'text-anchor': 'middle', class: 'val fade', style: 'fill:' + g.color}, g.call));
-    });
-    svg.append(el('text', {x: g.x + w + 12, y: B + 48, 'text-anchor': 'middle', class: 'valsm'}, g.name));
-  });
 
   // Monogram confetti, and three quick clicks open the game
   const mono = document.getElementById('mono');
